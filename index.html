@@ -1,81 +1,45 @@
 <!DOCTYPE html>
 
-<html lang="vi">
+<html lang="vi" style="background:#0D0203">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta property="og:title" content="Film Noir · Ảnh của bạn đã sẵn sàng">
-<meta property="og:description" content="Xem và tải ảnh từ buổi chụp tại Film Noir Selfbooth Studio">
-<meta property="og:image" content="https://filmnoir14.github.io/Filmnoir-photos/og-image.jpg">
 <title>Film Noir · Ảnh của bạn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lobster&family=Montserrat:wght@100;200;300;400;500&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lobster&family=Montserrat:wght@100;200;300;400;500&display=swap');
-
-:root {
-–gold: #C9A96E;
-–gold-light: #F0D080;
-–gold-dark: #8B5E2A;
-–crimson: #6B0F1A;
-–deep: #0D0203;
-–cream: #F5ECD7;
-–cream-dark: #E8D5B0;
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  background: #0D0203 !important;
+  color: #F5ECD7;
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-- { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-background: var(–deep);
-color: var(–cream);
-font-family: ‘Montserrat’, sans-serif;
-min-height: 100vh;
-overflow-x: hidden;
+/* GRAIN */
+body::after {
+content:’’; position:fixed; inset:0; opacity:0.03; pointer-events:none; z-index:999;
+background-image:url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’/%3E%3C/svg%3E”);
+background-size:200px;
 }
 
-/* ── NOISE GRAIN ── */
-body::before {
-content: ‘’;
-position: fixed; inset: 0;
-opacity: 0.03;
-background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’/%3E%3C/svg%3E”);
-background-size: 200px;
-pointer-events: none;
-z-index: 1000;
-}
-
-/* ── HEADER ── */
+/* HEADER */
 header {
-position: relative;
-padding: 60px 24px 48px;
-text-align: center;
-overflow: hidden;
-}
-
-header::before {
-content: ‘’;
-position: absolute; inset: 0;
+position:relative; padding:60px 24px 48px; text-align:center; overflow:hidden;
 background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(107,15,26,0.6) 0%, transparent 70%);
-pointer-events: none;
 }
 
-.header-line {
-width: 1px; height: 50px;
-background: linear-gradient(to bottom, transparent, var(–gold));
-margin: 0 auto 28px;
-opacity: 0.5;
-}
+.header-line { width:1px; height:50px; background:linear-gradient(to bottom, transparent, #C9A96E); margin:0 auto 28px; opacity:0.5; }
 
 .logo {
-font-family: ‘Lobster’, cursive;
-font-size: clamp(52px, 10vw, 90px);
-background: linear-gradient(135deg, var(–gold-dark), var(–gold-light), var(–gold));
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
-filter: drop-shadow(0 0 30px rgba(201,169,110,0.3));
-line-height: 1;
-animation: logo-glow 5s ease-in-out infinite;
+font-family:‘Lobster’,cursive;
+font-size:clamp(52px,10vw,90px);
+background:linear-gradient(135deg,#8B5E2A,#F0D080,#C9A96E);
+-webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+filter:drop-shadow(0 0 30px rgba(201,169,110,0.3));
+line-height:1;
+animation:logo-glow 5s ease-in-out infinite;
 }
 @keyframes logo-glow {
 0%,100%{filter:drop-shadow(0 0 20px rgba(201,169,110,0.2))}
@@ -83,307 +47,139 @@ animation: logo-glow 5s ease-in-out infinite;
 }
 
 .logo-sub {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 12px; font-style: italic;
-letter-spacing: 10px; text-transform: uppercase;
-color: var(–cream); opacity: 0.4;
-margin-top: 6px;
+font-family:‘Cormorant Garamond’,serif; font-size:12px; font-style:italic;
+letter-spacing:10px; text-transform:uppercase; color:#F5ECD7; opacity:0.4; margin-top:6px;
 }
 
-.header-divider {
-display: flex; align-items: center; gap: 14px;
-justify-content: center; margin: 24px 0 20px;
-}
-.hdiv-line { width: 80px; height: 1px; background: linear-gradient(to right, transparent, var(–gold)); }
-.hdiv-line.r { background: linear-gradient(to left, transparent, var(–gold)); }
-.hdiv-diamond { width: 5px; height: 5px; background: var(–gold); transform: rotate(45deg); box-shadow: 0 0 8px rgba(201,169,110,0.8); }
+.header-divider { display:flex; align-items:center; gap:14px; justify-content:center; margin:24px 0 20px; }
+.hdiv-line { width:80px; height:1px; background:linear-gradient(to right, transparent, #C9A96E); }
+.hdiv-line.r { background:linear-gradient(to left, transparent, #C9A96E); }
+.hdiv-diamond { width:5px; height:5px; background:#C9A96E; transform:rotate(45deg); box-shadow:0 0 8px rgba(201,169,110,0.8); animation:dp 3s ease-in-out infinite; }
+@keyframes dp { 0%,100%{box-shadow:0 0 6px rgba(201,169,110,0.6)} 50%{box-shadow:0 0 16px rgba(201,169,110,1)} }
 
-.session-info {
-font-size: 11px; letter-spacing: 5px;
-text-transform: uppercase; color: var(–gold); opacity: 0.6;
-}
-
-/* ── HERO REVEAL ── */
+.session-info { font-size:11px; letter-spacing:5px; text-transform:uppercase; color:#C9A96E; opacity:0.6; }
 .hero-text {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: clamp(22px, 4vw, 36px);
-font-style: italic; letter-spacing: 2px;
-color: var(–cream); opacity: 0.8;
-margin-top: 16px; line-height: 1.4;
+font-family:‘Cormorant Garamond’,serif;
+font-size:clamp(22px,4vw,36px); font-style:italic; letter-spacing:2px;
+color:#F5ECD7; opacity:0.8; margin-top:16px; line-height:1.4;
 }
 
-/* ── ACTIONS BAR ── */
-.actions {
-display: flex; gap: 14px;
-justify-content: center; flex-wrap: wrap;
-padding: 32px 24px 0;
-}
+/* ACTIONS */
+.actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; padding:32px 24px 0; }
 
 .btn {
-display: inline-flex; align-items: center; gap: 10px;
-padding: 14px 32px;
-font-family: ‘Montserrat’, sans-serif;
-font-size: 11px; font-weight: 400;
-letter-spacing: 4px; text-transform: uppercase;
-text-decoration: none;
-border-radius: 2px;
-transition: all 0.3s ease;
-cursor: pointer; border: none;
+display:inline-flex; align-items:center; gap:10px; padding:14px 32px;
+font-family:‘Montserrat’,sans-serif; font-size:11px; font-weight:400;
+letter-spacing:4px; text-transform:uppercase; text-decoration:none;
+border-radius:2px; transition:all 0.3s ease; cursor:pointer; border:none;
 }
+.btn-primary { background:linear-gradient(135deg,#8B5E2A,#C9A96E); color:#0D0203; box-shadow:0 4px 20px rgba(201,169,110,0.25); }
+.btn-primary:hover { background:linear-gradient(135deg,#C9A96E,#F0D080); box-shadow:0 6px 30px rgba(201,169,110,0.45); transform:translateY(-2px); }
+.btn-secondary { background:transparent; color:#C9A96E; border:1px solid rgba(201,169,110,0.3); }
+.btn-secondary:hover { border-color:#C9A96E; background:rgba(201,169,110,0.06); transform:translateY(-2px); }
+.btn svg { width:14px; height:14px; flex-shrink:0; }
 
-.btn-primary {
-background: linear-gradient(135deg, var(–gold-dark), var(–gold));
-color: var(–deep);
-box-shadow: 0 4px 20px rgba(201,169,110,0.25);
-}
-.btn-primary:hover {
-background: linear-gradient(135deg, var(–gold), var(–gold-light));
-box-shadow: 0 6px 30px rgba(201,169,110,0.45);
-transform: translateY(-2px);
-}
+/* PHOTO COUNT */
+.photo-count { text-align:center; padding:40px 24px 0; font-size:10px; letter-spacing:5px; text-transform:uppercase; color:rgba(201,169,110,0.4); }
 
-.btn-secondary {
-background: transparent;
-color: var(–gold);
-border: 1px solid rgba(201,169,110,0.3);
-}
-.btn-secondary:hover {
-border-color: var(–gold);
-background: rgba(201,169,110,0.06);
-transform: translateY(-2px);
-}
+/* GRID */
+.grid-section { padding:24px 20px 60px; max-width:1200px; margin:0 auto; }
+.photo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:3px; }
 
-.btn svg { width: 14px; height: 14px; flex-shrink: 0; }
-
-/* ── PHOTO COUNT ── */
-.photo-count {
-text-align: center;
-padding: 40px 24px 0;
-font-size: 10px; letter-spacing: 5px;
-text-transform: uppercase; color: rgba(201,169,110,0.4);
-}
-
-/* ── GRID ── */
-.grid-section { padding: 24px 20px 60px; max-width: 1200px; margin: 0 auto; }
-
-.photo-grid {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-gap: 3px;
-}
-
-.photo-item {
-position: relative; overflow: hidden;
-aspect-ratio: 2/3;
-background: rgba(201,169,110,0.04);
-cursor: pointer;
-}
-
-.photo-item img {
-width: 100%; height: 100%;
-object-fit: cover;
-transition: transform 0.5s ease, filter 0.3s ease;
-filter: brightness(0.9) contrast(1.05);
-}
-
-.photo-item:hover img {
-transform: scale(1.04);
-filter: brightness(1) contrast(1.05);
-}
+.photo-item { position:relative; overflow:hidden; aspect-ratio:2/3; background:rgba(201,169,110,0.04); cursor:pointer; }
+.photo-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease,filter 0.3s ease; filter:brightness(0.9) contrast(1.05); }
+.photo-item:hover img { transform:scale(1.04); filter:brightness(1) contrast(1.05); }
 
 .photo-overlay {
-position: absolute; inset: 0;
-background: linear-gradient(to top, rgba(8,1,3,0.7) 0%, transparent 50%);
-opacity: 0; transition: opacity 0.3s ease;
-display: flex; align-items: flex-end; padding: 16px;
+position:absolute; inset:0;
+background:linear-gradient(to top, rgba(8,1,3,0.7) 0%, transparent 50%);
+opacity:0; transition:opacity 0.3s ease;
+display:flex; align-items:flex-end; padding:16px;
 }
+.photo-item:hover .photo-overlay { opacity:1; }
+.photo-num { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:#C9A96E; opacity:0.7; }
 
-.photo-item:hover .photo-overlay { opacity: 1; }
-
-.photo-num {
-font-size: 10px; letter-spacing: 3px;
-text-transform: uppercase; color: var(–gold); opacity: 0.7;
-}
-
-/* Download icon on hover */
 .photo-dl {
-position: absolute; top: 12px; right: 12px;
-width: 36px; height: 36px;
-background: rgba(8,1,3,0.7);
-border: 1px solid rgba(201,169,110,0.3);
-border-radius: 50%;
-display: flex; align-items: center; justify-content: center;
-opacity: 0; transition: opacity 0.3s ease;
-color: var(–gold); text-decoration: none;
+position:absolute; top:12px; right:12px; width:36px; height:36px;
+background:rgba(8,1,3,0.7); border:1px solid rgba(201,169,110,0.3); border-radius:50%;
+display:flex; align-items:center; justify-content:center;
+opacity:0; transition:opacity 0.3s ease; color:#C9A96E; text-decoration:none;
 }
-.photo-item:hover .photo-dl { opacity: 1; }
-.photo-dl:hover { background: rgba(201,169,110,0.15); border-color: var(–gold); }
-.photo-dl svg { width: 14px; height: 14px; }
+.photo-item:hover .photo-dl { opacity:1; }
+.photo-dl svg { width:14px; height:14px; }
 
-/* ── LIGHTBOX ── */
-.lightbox {
-position: fixed; inset: 0;
-background: rgba(8,1,3,0.96);
-z-index: 9999;
-display: none; align-items: center; justify-content: center;
-padding: 20px;
-}
-.lightbox.active { display: flex; }
+/* LIGHTBOX */
+.lightbox { position:fixed; inset:0; background:rgba(8,1,3,0.96); z-index:9999; display:none; align-items:center; justify-content:center; padding:20px; }
+.lightbox.active { display:flex; }
+.lightbox-img { max-width:90vw; max-height:90vh; object-fit:contain; border:1px solid rgba(201,169,110,0.1); }
+.lightbox-close { position:absolute; top:20px; right:20px; width:44px; height:44px; border:1px solid rgba(201,169,110,0.3); border-radius:50%; background:transparent; color:#C9A96E; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+.lightbox-close:hover { background:rgba(201,169,110,0.1); border-color:#C9A96E; }
+.lightbox-nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border:1px solid rgba(201,169,110,0.2); border-radius:50%; background:rgba(8,1,3,0.6); color:#C9A96E; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+.lightbox-prev { left:20px; } .lightbox-next { right:20px; }
+.lightbox-counter { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); font-size:10px; letter-spacing:4px; text-transform:uppercase; color:rgba(201,169,110,0.5); }
 
-.lightbox-img {
-max-width: 90vw; max-height: 90vh;
-object-fit: contain;
-border: 1px solid rgba(201,169,110,0.1);
-box-shadow: 0 0 80px rgba(0,0,0,0.8);
-}
-
-.lightbox-close {
-position: absolute; top: 20px; right: 20px;
-width: 44px; height: 44px;
-border: 1px solid rgba(201,169,110,0.3);
-border-radius: 50%; background: transparent;
-color: var(–gold); font-size: 18px;
-cursor: pointer; display: flex; align-items: center; justify-content: center;
-transition: all 0.2s;
-}
-.lightbox-close:hover { background: rgba(201,169,110,0.1); border-color: var(–gold); }
-
-.lightbox-nav {
-position: absolute; top: 50%; transform: translateY(-50%);
-width: 44px; height: 44px;
-border: 1px solid rgba(201,169,110,0.2);
-border-radius: 50%; background: rgba(8,1,3,0.6);
-color: var(–gold); font-size: 18px;
-cursor: pointer; display: flex; align-items: center; justify-content: center;
-transition: all 0.2s;
-}
-.lightbox-nav:hover { background: rgba(201,169,110,0.1); border-color: var(–gold); }
-.lightbox-prev { left: 20px; }
-.lightbox-next { right: 20px; }
-
-.lightbox-counter {
-position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
-color: rgba(201,169,110,0.5);
-}
-
-/* ── FOOTER ── */
-footer {
-border-top: 1px solid rgba(201,169,110,0.08);
-padding: 48px 24px;
-text-align: center;
-position: relative;
-overflow: hidden;
-}
-
-footer::before {
-content: ‘’;
-position: absolute; inset: 0;
-background: radial-gradient(ellipse 60% 100% at 50% 100%, rgba(107,15,26,0.3) 0%, transparent 70%);
-}
-
-.footer-logo {
-font-family: ‘Lobster’, cursive;
-font-size: 36px;
-background: linear-gradient(135deg, var(–gold-dark), var(–gold));
--webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-margin-bottom: 8px;
-}
-
-.footer-tag {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 11px; font-style: italic;
-letter-spacing: 8px; text-transform: uppercase;
-color: var(–cream); opacity: 0.3; margin-bottom: 28px;
-}
-
-.ig-link {
-display: inline-flex; align-items: center; gap: 10px;
-padding: 12px 28px;
-border: 1px solid rgba(201,169,110,0.2);
-border-radius: 2px; text-decoration: none;
-font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
-color: var(–gold); opacity: 0.7;
-transition: all 0.3s;
-margin-bottom: 32px;
-}
-.ig-link:hover { opacity: 1; border-color: var(–gold); background: rgba(201,169,110,0.05); }
-.ig-link svg { width: 14px; height: 14px; }
-
-.footer-copy {
-font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
-color: rgba(201,169,110,0.2);
-}
-
-/* ── LOADING STATE ── */
-.loading-state {
-text-align: center; padding: 80px 24px;
-}
-.loading-dots { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
-.loading-dot { width: 6px; height: 6px; border-radius: 50%; background: var(–gold); animation: dot-pulse 1.4s ease-in-out infinite; }
+/* LOADING */
+.loading-state { text-align:center; padding:80px 24px; }
+.loading-dots { display:flex; gap:10px; justify-content:center; margin-bottom:20px; }
+.loading-dot { width:6px; height:6px; border-radius:50%; background:#C9A96E; animation:dot-pulse 1.4s ease-in-out infinite; }
 .loading-dot:nth-child(2){animation-delay:0.2s} .loading-dot:nth-child(3){animation-delay:0.4s}
 @keyframes dot-pulse { 0%,100%{opacity:0.2;transform:scale(1)} 50%{opacity:1;transform:scale(1.3)} }
+.loading-text { font-family:‘Cormorant Garamond’,serif; font-size:18px; font-style:italic; color:#F5ECD7; opacity:0.5; }
 
-.loading-text { font-family:‘Cormorant Garamond’,serif; font-size:18px; font-style:italic; color:var(–cream); opacity:0.5; }
-
-/* ── ERROR STATE ── */
+/* ERROR */
 .error-state { text-align:center; padding:80px 24px; }
 .error-icon { font-size:40px; margin-bottom:16px; opacity:0.3; }
-.error-title { font-family:‘Cormorant Garamond’,serif; font-size:24px; font-style:italic; color:var(–cream); opacity:0.6; margin-bottom:8px; }
+.error-title { font-family:‘Cormorant Garamond’,serif; font-size:24px; font-style:italic; color:#F5ECD7; opacity:0.6; margin-bottom:8px; }
 .error-sub { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:rgba(201,169,110,0.3); }
 
-/* ── RESPONSIVE ── */
-@media (max-width: 600px) {
-.photo-grid { grid-template-columns: repeat(2, 1fr); gap: 2px; }
-.actions { flex-direction: column; align-items: center; }
-.btn { width: 100%; max-width: 300px; justify-content: center; }
-.lightbox-nav { display: none; }
+/* FOOTER */
+footer { border-top:1px solid rgba(201,169,110,0.08); padding:48px 24px; text-align:center; background:radial-gradient(ellipse 60% 100% at 50% 100%, rgba(107,15,26,0.3) 0%, transparent 70%); }
+.footer-logo { font-family:‘Lobster’,cursive; font-size:36px; background:linear-gradient(135deg,#8B5E2A,#C9A96E); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:8px; }
+.footer-tag { font-family:‘Cormorant Garamond’,serif; font-size:11px; font-style:italic; letter-spacing:8px; text-transform:uppercase; color:#F5ECD7; opacity:0.3; margin-bottom:28px; }
+.ig-link { display:inline-flex; align-items:center; gap:10px; padding:12px 28px; border:1px solid rgba(201,169,110,0.2); border-radius:2px; text-decoration:none; font-size:10px; letter-spacing:4px; text-transform:uppercase; color:#C9A96E; opacity:0.7; transition:all 0.3s; margin-bottom:32px; }
+.ig-link:hover { opacity:1; border-color:#C9A96E; background:rgba(201,169,110,0.05); }
+.ig-link svg { width:14px; height:14px; }
+.footer-copy { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:rgba(201,169,110,0.2); }
+
+@media(max-width:600px) {
+.photo-grid { grid-template-columns:repeat(2,1fr); gap:2px; }
+.actions { flex-direction:column; align-items:center; }
+.btn { width:100%; max-width:300px; justify-content:center; }
+.lightbox-nav { display:none; }
 }
 </style>
 
 </head>
 <body>
 
-<!-- HEADER -->
-
 <header>
   <div class="header-line"></div>
   <div class="logo">Film Noir</div>
   <div class="logo-sub">Selfbooth Studio · Hà Nội</div>
   <div class="header-divider">
-    <div class="hdiv-line"></div>
-    <div class="hdiv-diamond"></div>
-    <div class="hdiv-line r"></div>
+    <div class="hdiv-line"></div><div class="hdiv-diamond"></div><div class="hdiv-line r"></div>
   </div>
   <div class="session-info" id="sessionInfo">Đang tải...</div>
   <div class="hero-text">Ảnh của bạn đã sẵn sàng ✦</div>
 </header>
-
-<!-- ACTIONS -->
 
 <div class="actions" id="actionsBar" style="display:none">
   <a href="#" class="btn btn-primary" id="btnDownloadAll">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     Tải tất cả ảnh
   </a>
-  <a href="https://drive.google.com" target="_blank" class="btn btn-secondary" id="btnDrive">
+  <a href="#" class="btn btn-secondary" id="btnDrive" target="_blank">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
     Mở Google Drive
   </a>
 </div>
 
-<!-- PHOTO COUNT -->
-
 <div class="photo-count" id="photoCount"></div>
-
-<!-- GRID -->
 
 <div class="grid-section">
   <div id="loadingState" class="loading-state">
     <div class="loading-dots">
-      <div class="loading-dot"></div>
-      <div class="loading-dot"></div>
-      <div class="loading-dot"></div>
+      <div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div>
     </div>
     <div class="loading-text">Đang tải ảnh của bạn...</div>
   </div>
@@ -395,8 +191,6 @@ text-align: center; padding: 80px 24px;
   <div class="photo-grid" id="photoGrid"></div>
 </div>
 
-<!-- FOOTER -->
-
 <footer>
   <div class="footer-logo">Film Noir</div>
   <div class="footer-tag">Selfbooth Studio · Capture your moment</div>
@@ -407,8 +201,6 @@ text-align: center; padding: 80px 24px;
   <div class="footer-copy">© Film Noir Selfbooth Studio · Hà Nội</div>
 </footer>
 
-<!-- LIGHTBOX -->
-
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" onclick="closeLightbox()">✕</button>
   <button class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">‹</button>
@@ -418,59 +210,42 @@ text-align: center; padding: 80px 24px;
 </div>
 
 <script>
-  // ── PARSE URL PARAMS ──
   const params = new URLSearchParams(window.location.search)
   const folderId = params.get('folder')
   const folderName = params.get('name') || 'Buổi chụp của bạn'
   const driveLink = params.get('drive')
 
-  // Update session info
   document.getElementById('sessionInfo').textContent = folderName.replace(/_/g, ' ')
-
-  // Update drive button
   if (driveLink) {
     document.getElementById('btnDrive').href = driveLink
     document.getElementById('btnDownloadAll').href = driveLink
   }
 
-  // ── LOAD PHOTOS FROM GOOGLE DRIVE ──
   let photos = []
-  let currentLightboxIdx = 0
+  let currentIdx = 0
 
   async function loadPhotos() {
-    if (!folderId) {
-      showError()
-      return
-    }
-
+    if (!folderId) { showDriveOnly(); return }
     try {
-      // Use Google Drive API to list files (public folder)
-      const apiKey = 'AIzaSyCTrmiC7LWNBpAy4wxX14RGe0wZ5mwfVro' // anh cần thay bằng API key thật
-      const url = https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+mimeType+contains+'image/'&key=${apiKey}&fields=files(id,name,thumbnailLink,webContentLink,webViewLink)&orderBy=name
-
+      const apiKey = 'AIzaSyCTrmiC7LWNBpAy4wxX14RGe0wZ5mwfVro'
+      const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+mimeType+contains+'image/'&key=${apiKey}&fields=files(id,name)&orderBy=name`
       const res = await fetch(url)
       const data = await res.json()
-
       if (data.files && data.files.length > 0) {
         photos = data.files.filter(f => f.name.match(/\.(jpg|jpeg|png)$/i))
         renderGrid()
       } else {
-        // Fallback: just show Drive link
         showDriveOnly()
       }
-    } catch(e) {
-      showDriveOnly()
-    }
+    } catch(e) { showDriveOnly() }
   }
 
   function renderGrid() {
     document.getElementById('loadingState').style.display = 'none'
     document.getElementById('actionsBar').style.display = 'flex'
-    document.getElementById('photoCount').textContent = ✦  ${photos.length} ảnh  ✦
-
+    document.getElementById('photoCount').textContent = `✦  ${photos.length} ảnh  ✦`
     const grid = document.getElementById('photoGrid')
     grid.innerHTML = ''
-
     photos.forEach((photo, idx) => {
       const item = document.createElement('div')
       item.className = 'photo-item'
@@ -479,7 +254,7 @@ text-align: center; padding: 80px 24px;
         <div class="photo-overlay" onclick="openLightbox(${idx})">
           <span class="photo-num">No. ${String(idx+1).padStart(2,'0')}</span>
         </div>
-        <a class="photo-dl" href="https://drive.google.com/uc?export=download&id=${photo.id}" download onclick="event.stopPropagation()" title="Tải ảnh này">
+        <a class="photo-dl" href="https://drive.google.com/uc?export=download&id=${photo.id}" download onclick="event.stopPropagation()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </a>
       `
@@ -493,49 +268,32 @@ text-align: center; padding: 80px 24px;
     document.getElementById('photoCount').textContent = 'Bấm "Mở Google Drive" để xem ảnh'
   }
 
-  function showError() {
-    document.getElementById('loadingState').style.display = 'none'
-    document.getElementById('errorState').style.display = 'block'
-  }
-
-  // ── LIGHTBOX ──
   function openLightbox(idx) {
-    currentLightboxIdx = idx
+    currentIdx = idx
     updateLightbox()
     document.getElementById('lightbox').classList.add('active')
     document.body.style.overflow = 'hidden'
   }
-
   function closeLightbox() {
     document.getElementById('lightbox').classList.remove('active')
     document.body.style.overflow = ''
   }
-
   function navLightbox(dir) {
-    currentLightboxIdx = (currentLightboxIdx + dir + photos.length) % photos.length
+    currentIdx = (currentIdx + dir + photos.length) % photos.length
     updateLightbox()
   }
-
   function updateLightbox() {
-    const photo = photos[currentLightboxIdx]
-    document.getElementById('lightboxImg').src = https://drive.google.com/thumbnail?id=${photo.id}&sz=w1200
-    document.getElementById('lightboxCounter').textContent = ${currentLightboxIdx + 1} / ${photos.length}
+    document.getElementById('lightboxImg').src = `https://drive.google.com/thumbnail?id=${photos[currentIdx].id}&sz=w1200`
+    document.getElementById('lightboxCounter').textContent = `${currentIdx+1} / ${photos.length}`
   }
-
-  // Close lightbox on backdrop click
-  document.getElementById('lightbox').addEventListener('click', function(e) {
-    if (e.target === this) closeLightbox()
-  })
-
-  // Keyboard navigation
+  document.getElementById('lightbox').addEventListener('click', function(e) { if(e.target===this) closeLightbox() })
   document.addEventListener('keydown', function(e) {
     if (!document.getElementById('lightbox').classList.contains('active')) return
-    if (e.key === 'ArrowLeft') navLightbox(-1)
-    if (e.key === 'ArrowRight') navLightbox(1)
-    if (e.key === 'Escape') closeLightbox()
+    if (e.key==='ArrowLeft') navLightbox(-1)
+    if (e.key==='ArrowRight') navLightbox(1)
+    if (e.key==='Escape') closeLightbox()
   })
 
-  // ── INIT ──
   loadPhotos()
 </script>
 
